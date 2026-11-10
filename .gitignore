@@ -33,6 +33,7 @@
 !/scripts/dataset_download.py
 !/scripts/prepare_dataset.sh
 !/scripts/run_experiment.ps1
+!/scripts/run_experiments.py
 !/scripts/manage_checkpoints.py
 !/scripts/mirror_attention.py
 !/scripts/summarize_experiments.py
