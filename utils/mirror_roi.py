@@ -79,14 +79,32 @@ def gaze_label(metadata, frame_ids, size, polygons):
 
 def binary_metrics(labels, scores, threshold):
     y = np.asarray(labels, dtype=int)
-    pred = np.asarray(scores) >= threshold
+    s = np.asarray(scores, dtype=float)
+    pred = s >= threshold
     tp, fp = int((pred & (y == 1)).sum()), int((pred & (y == 0)).sum())
     fn, tn = int((~pred & (y == 1)).sum()), int((~pred & (y == 0)).sum())
     precision = tp / max(1, tp+fp)
     recall = tp / max(1, tp+fn)
-    return {"tp": tp, "fp": fp, "fn": fn, "tn": tn, "precision": precision,
-            "recall": recall, "f1": 2*tp/max(1, 2*tp+fp+fn),
-            "prevalence": float(y.mean()) if len(y) else None}
+    f1 = 2*tp / max(1, 2*tp+fp+fn)
+    not_mirror_precision = tn / max(1, tn+fn)
+    not_mirror_recall = tn / max(1, tn+fp)
+    not_mirror_f1 = 2*tn / max(1, 2*tn+fn+fp)
+    total = max(1, tp+fp+fn+tn)
+    pos_mask = y == 1
+    neg_mask = y == 0
+    return {
+        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "precision": precision, "recall": recall, "f1": f1,
+        "not_mirror_precision": not_mirror_precision,
+        "not_mirror_recall": not_mirror_recall,
+        "not_mirror_f1": not_mirror_f1,
+        "accuracy": (tp + tn) / total,
+        "balanced_accuracy": 0.5 * (recall + not_mirror_recall),
+        "macro_f1": 0.5 * (f1 + not_mirror_f1),
+        "mean_score_look_mirror": float(s[pos_mask].mean()) if pos_mask.any() else None,
+        "mean_score_not_look_mirror": float(s[neg_mask].mean()) if neg_mask.any() else None,
+        "prevalence": float(y.mean()) if len(y) else None,
+    }
 
 
 def pr_metrics(labels, scores):
