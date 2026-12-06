@@ -98,6 +98,16 @@ def load_eval_predictor(name, path, device):
     from infer import load_model
 
     raw = torch.load(path, map_location="cpu", weights_only=True)
+    if isinstance(raw, dict) and any(
+        k.startswith("backbone.patch_embed.proj") for k in raw.get("model", raw)
+    ):
+        from models.author_drivergaze360 import load_author_checkpoint
+        saved = {
+            "clip_step": 8, "frame_stride": 1, "skip_first": 30,
+            "img_size": [224, 1120], "resize_mode": "stretch",
+            "paper_protocol": True, "use_amp": device.type == "cuda",
+        }
+        return load_author_checkpoint(path, device), "author_video_swin", saved, "sigmoid"
     if isinstance(raw, torch.Tensor):
         predictor = StaticPriorPredictor(raw, device)
         saved = {

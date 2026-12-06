@@ -1,42 +1,39 @@
-# Keep local artifacts out of Git by default. Only explicitly allowed project
-# files below appear in git status/add. Add an exception for new modules.
-*
+# Generated Python files and local environments
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
 
-# Project entry points and installation instructions
-!/.gitignore
-!/README.md
-!/requirements.txt
-!/__init__.py
-!/main.py
-!/train.py
-!/infer.py
-!/benchmark_efficiency.py
+# Local settings and secrets
+.vscode/
+.idea/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
 
-# Runtime modules: Python source only, without data/caches/checkpoints
-!/models/
-!/models/*.py
-!/utils/
-!/utils/*.py
-!/dataset/
-!/dataset/__init__.py
-!/dataset/dataset.py
+# Research inputs, generated outputs and archived local code
+/data/
+/checkpoints/
+/results/
+/papers/
+/legacy/
+/model.txt
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.log
+events.out.tfevents.*
 
-# Runtime configuration
-!/configs/
-!/configs/*.json
-!/configs/*.yaml
-!/configs/*.yml
-
-# Download, preprocessing, training, inference and experiment management
-!/scripts/
-!/scripts/__init__.py
-!/scripts/dataset_download.py
-!/scripts/prepare_dataset.sh
-!/scripts/run_experiment.ps1
-!/scripts/run_experiments.py
-!/scripts/manage_checkpoints.py
-!/scripts/mirror_attention.py
-!/scripts/summarize_experiments.py
-
-# Tests, audit/check/preflight tools, docs, papers, legacy code, notebooks,
-# images, videos, results, weights, logs and environments stay local.
+# Source, tests, configuration and documentation are visible by default.
