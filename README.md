@@ -70,8 +70,10 @@ python -m tensorboard.main --logdir checkpoints --port 6006
 ```
 
 Replace the inference input with an existing frame. Temporal models also need
-preceding frames. `configs/hparams_e4_final.json` is a Colab-specific preset with absolute data,
-output and initialization paths. Override those paths before using it locally.
+preceding frames. `configs/hparams_e4_final.json` is the E4 preset with paths
+relative to the repository root; `configs/hparams_e4_final_colab.json` has the
+same settings with absolute Google Colab/Drive paths. Both initialize from the
+E3 checkpoint, which must exist first. Keep their non-path settings identical.
 The E4 preset changes several training settings; it is not
 an isolated ablation of weighted sampling. Use a new run name for each run.
 `--init-weights` loads model weights for a new run; `--resume --ckpt PATH`
