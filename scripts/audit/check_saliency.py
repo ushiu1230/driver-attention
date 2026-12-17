@@ -1,6 +1,5 @@
 import argparse
 import random
-import sys
 from pathlib import Path
 
 import cv2
@@ -8,11 +7,9 @@ import matplotlib.pyplot as plt
 import numpy as np
 from PIL import Image
 
-PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT))
 from dataset.dataset import resize_with_pad
 
-
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ROOT = (
     PROJECT_ROOT
     / "data"

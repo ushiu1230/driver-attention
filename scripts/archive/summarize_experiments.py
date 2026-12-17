@@ -1,11 +1,9 @@
 """Summarize trained E0/E1/E2 checkpoints; no training or evaluation is started."""
 import argparse
 import json
-import sys
 from datetime import datetime
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils.mirror_roi import sha256
 
 

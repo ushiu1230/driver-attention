@@ -1,6 +1,6 @@
 param([Parameter(Mandatory=$true)][ValidateSet('E0','E1','E2')][string]$Experiment)
 $ErrorActionPreference = 'Stop'
-Set-Location (Split-Path -Parent $PSScriptRoot)
+Set-Location (Split-Path -Parent (Split-Path -Parent $PSScriptRoot))
 $runNames = @{ E0='E0-full-finetune'; E1='E1-partial-freeze'; E2='E2-discriminative-lr' }
 $runName = $runNames[$Experiment]
 $runDir = Join-Path 'checkpoints' $runName

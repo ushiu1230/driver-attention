@@ -4,12 +4,10 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from utils.mirror_roi import sha256
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OLD_RUNS = {"baseline_MSE", "baseline_kld_cc", "tsm-attn-bs1-amp", "tsm_attn_pool_kld_cc",
             "tsm-attn-frozen-seed123", "tsm_attn_pool_mse_cc_e1-3", "tsm-attn-aug-seed123",
             "temporal-mean", "tsm-attn-paper-hparams", "tsm-attn-aug-fast-seed123"}

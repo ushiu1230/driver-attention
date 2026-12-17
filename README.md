@@ -10,11 +10,13 @@ analysis. Training starts in `main.py`, uses `Trainer` in `train.py`, and builds
 | --- | --- |
 | `main.py`, `train.py` | Training CLI, validation and checkpoint lifecycle |
 | `infer.py` | Checkpoint inference and saliency export |
-| `dataset/` | Dataset loading, geometry and dataset audit tools |
+| `dataset/` | Dataset loading and geometry |
 | `models/` | Model definitions and experiment factory |
 | `utils/` | Losses, metrics, logging and mirror ROI geometry |
 | `configs/` | Versioned hyperparameters and ROI configuration |
-| `scripts/` | Download, preparation and experiment utilities |
+| `scripts/` | Download, preparation, experiment runs and mirror ROI / mean-prior evaluation |
+| `scripts/audit/` | One-off dataset, backbone and batch inspection tools |
+| `scripts/archive/` | Superseded E0/E1/E2 protocol wrappers |
 | `tests/` | Regression tests and preprocessing smoke check |
 | `docs/` | Development guide and historical research notes |
 | `data/`, `checkpoints/`, `results/` | Local inputs and generated outputs; ignored by Git |
@@ -91,7 +93,10 @@ See [DEVELOPMENT.md](docs/DEVELOPMENT.md) for checks, module boundaries and
 contribution conventions. [Historical notes](docs/HISTORICAL_NOTES.md) preserve
 the previous README for reference, including superseded experiments.
 
-The older `scripts/run_experiment.ps1` and `scripts/summarize_experiments.py`
-implement a separate E0/E1/E2 protocol with a specific initialization checkpoint.
+Run audit and archived Python tools as modules from the repository root, for
+example `python -m scripts.audit.check_saliency --help`.
+
+The older `scripts/archive/run_experiment.ps1` and
+`scripts/archive/summarize_experiments.py` implement a separate E0/E1/E2 protocol with a specific initialization checkpoint.
 Their labels are not interchangeable with the presets above. The efficiency
 benchmark is absent from this working tree; no runnable benchmark is advertised.

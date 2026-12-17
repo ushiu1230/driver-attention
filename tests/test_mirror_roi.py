@@ -113,7 +113,7 @@ class MirrorTests(unittest.TestCase):
         self.assertTrue(bool(((actual >= 0) & (actual <= 1)).all()))
 
     def test_summary_requires_trained_e0_not_initial_evaluation(self):
-        from scripts.summarize_experiments import COMMON, summarize
+        from scripts.archive.summarize_experiments import COMMON, summarize
         args = {**COMMON, "freeze_backbone_stages": 0, "backbone_lr_scale": 1.,
                 "freeze_backbone": False, "init_weights": "shared.pt",
                 "train_path": "train", "val_path": "val"}
@@ -123,7 +123,7 @@ class MirrorTests(unittest.TestCase):
         # No real checkpoint, event log, or running process is used.
         with patch("torch.load", return_value=checkpoint), \
                 patch.object(Path, "glob", return_value=[]), \
-                patch("scripts.summarize_experiments.sha256", return_value="fixed"):
+                patch("scripts.archive.summarize_experiments.sha256", return_value="fixed"):
             # Hide optional receipt while keeping the checkpoint present.
             with patch.object(Path, "is_file", side_effect=[True, False]):
                 trained = summarize({"E0": Path("synthetic/best.pt")})[0]

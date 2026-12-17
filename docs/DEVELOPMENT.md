@@ -25,7 +25,7 @@ Source and tests are visible to Git by default. New files still require explicit
 staging; review them before committing. Local data, checkpoints, results,
 reference papers and archived code stay outside version control.
 Do not use `git clean -fdx` as a cleanup shortcut: it would remove ignored
-research artifacts. `scripts/manage_checkpoints.py` has a preview mode, but its
+research artifacts. `scripts/archive/manage_checkpoints.py` has a preview mode, but its
 removal policy belongs to an older experiment protocol and needs review before
 any use of `--apply`.
 
@@ -50,7 +50,7 @@ bash tests/check_prepare.sh
 
 These tests do not establish model quality or validate the real dataset split.
 Heavy training, full dataset downloads and checkpoint deletion are not part of
-routine verification. Additional local audit/inspection scripts may have
+routine verification. Scripts in `scripts/audit/` and `scripts/archive/` may have
 historical assumptions; validate each before making it part of a workflow.
 
 ## Reproducible experiments

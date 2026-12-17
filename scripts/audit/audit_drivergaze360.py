@@ -8,9 +8,9 @@ Expected extracted layout (per recording):
   <recording>/sim_gaze_df.csv
 
 Usage:
-  python audit_drivergaze360.py "/path/to/DriverGaze360"
-  python audit_drivergaze360.py "/path/to/DriverGaze360" --full-image-verify
-  python audit_drivergaze360.py "D:/Master/CS2203_ComputerVision/04_Projects/driver-attention/dataset" --full-image-verify
+  python -m scripts.audit.audit_drivergaze360 "/path/to/DriverGaze360"
+  python -m scripts.audit.audit_drivergaze360 "/path/to/DriverGaze360" --full-image-verify
+  python -m scripts.audit.audit_drivergaze360 "D:/Master/CS2203_ComputerVision/04_Projects/driver-attention/dataset" --full-image-verify
 
 Requires: pandas, Pillow
   pip install pandas pillow
