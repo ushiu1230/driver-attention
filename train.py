@@ -14,7 +14,9 @@ from dataset.dataset import DG360LiteDataset
 from models.model_factory import EXPERIMENTS, build_model
 from utils.losses import SaliencyLoss
 from utils.metrics import SaliencyMetrics
+from utils.saliency import normalize_saliency_targets
 from utils.tflogger import TFLogger
+from utils.validation import validate_training_args
 
 
 class Trainer:
@@ -189,22 +191,12 @@ class Trainer:
         mask = batch["mask"].to(self.device, non_blocking=True) > 0
         fixation = batch["fixation"].to(self.device, non_blocking=True) > 0
         sample_idx = batch["sample_idx"].to(self.device, non_blocking=True)
-        if not torch.isfinite(target).all() or (target < 0).any():
-            raise ValueError(
-                "Saliency targets must be finite and non-negative"
-            )
-        target = target.masked_fill(~mask, 0)
-        target_mass = target.flatten(1).sum(dim=1, keepdim=True)
-        valid_target = target_mass.squeeze(1) > 0
+        target, valid_target = normalize_saliency_targets(target, mask)
         self._last_filter_counts = {
             "empty_saliency": int((~valid_target).sum().item())
         }
         valid = valid_target.clone()
-        target = target / target_mass.clamp_min(
-            torch.finfo(target.dtype).tiny
-        ).view(-1, 1, 1, 1)
         missing_fixation_count = 0
-        missing_target_count = 0
         if self.args.w_nss or getattr(self.args, "paper_protocol", False):
             has_fixation = fixation.flatten(1).any(dim=1)
             missing_fixation_count = int(
@@ -519,31 +511,9 @@ class Trainer:
         """Validate constructor settings and populate scheduler defaults."""
         if args.experiment not in EXPERIMENTS:
             raise ValueError(f"Unknown experiment: {args.experiment}")
-        if args.batch_size < 1 or args.num_epochs < 1:
-            raise ValueError(
-                "batch size and number of epochs must be positive"
-            )
-        if args.accumulation_steps < 1:
-            raise ValueError("accumulation steps must be positive")
-        if args.early_stopping_patience < 1:
-            raise ValueError("early-stopping patience must be positive")
         args.lr_drop_epoch = getattr(args, "lr_drop_epoch", 0)
         args.lr_drop_factor = getattr(args, "lr_drop_factor", 0.1)
-        if args.lr_drop_epoch < 0 or not 0 < args.lr_drop_factor < 1:
-            raise ValueError(
-                "lr-drop-epoch must be non-negative "
-                "and lr-drop-factor between 0 and 1"
-            )
-        if args.num_workers < 0:
-            raise ValueError("num-workers must be non-negative")
-        if (
-            args.w_sal <= 0
-            or args.w_kld < 0
-            or args.w_cc < 0
-            or args.w_mse < 0
-            or args.w_nss < 0
-        ):
-            raise ValueError("loss weights must be non-negative")
+        validate_training_args(args)
 
     def _configure_sample_weights(self, args: Namespace) -> None:
         """Clip valid sample weights and keep empty targets at zero."""

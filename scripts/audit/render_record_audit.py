@@ -14,12 +14,12 @@ import cv2
 import numpy as np
 import pandas as pd
 
+from utils.frames import list_jpg_frames
+
 
 def images_by_frame(folder):
     files = {}
-    for path in folder.iterdir():
-        if path.suffix.lower() not in ('.jpg', '.jpeg'):
-            continue
+    for path in list_jpg_frames(folder):
         frame = int(path.stem)
         if frame in files:
             raise ValueError(f'Duplicate frame {frame} in {folder}')

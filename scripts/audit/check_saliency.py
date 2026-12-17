@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image
 
 from dataset.dataset import resize_with_pad
+from utils.frames import list_jpg_frames
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_ROOT = (
@@ -51,11 +52,7 @@ def parse_args():
 
 
 def image_files(folder):
-    return {
-        path.stem: path
-        for path in folder.iterdir()
-        if path.is_file() and path.suffix.lower() in {".jpg", ".jpeg"}
-    }
+    return {path.stem: path for path in list_jpg_frames(folder)}
 
 
 def find_recordings(root):

@@ -97,9 +97,6 @@ def evaluate_mean_prior(args):
                         pin_memory=device.type == "cuda")
     with torch.inference_mode():
         for batch in tqdm(loader, desc="E1 validation"):
-            raw_target = batch["sal"]
-            if not torch.isfinite(raw_target).all() or (raw_target < 0).any():
-                raise ValueError("Validation contains non-finite or negative saliency")
             rgb, target, mask, fixation, _, missing = Trainer._valid_samples(context, batch)
             del rgb
             empty_sal += context._last_filter_counts["empty_saliency"]

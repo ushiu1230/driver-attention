@@ -10,6 +10,7 @@ from torch.utils.data import DataLoader
 from dataset.dataset import DG360LiteDataset
 from models.model_factory import build_model
 from utils.losses import SaliencyLoss
+from utils.saliency import normalize_saliency_targets
 
 
 def inspect_split(root, model, criterion, device, T=16, max_samples=128):
@@ -25,11 +26,9 @@ def inspect_split(root, model, criterion, device, T=16, max_samples=128):
         target = batch["sal"].to(device).float()
         mask = batch["mask"].to(device) > 0
         fixation = batch["fixation"].to(device) > 0
-        target = target.masked_fill(~mask, 0)
-        target_mass = target.flatten(1).sum(1, keepdim=True)
-        if target_mass.item() <= 0 or not fixation.any():
+        target, has_mass = normalize_saliency_targets(target, mask)
+        if not has_mass.item() or not fixation.any():
             continue
-        target = target / target_mass.view(-1, 1, 1, 1)
         rgb = batch["rgb"].to(device)
         model.zero_grad(set_to_none=True)
         output = model(rgb)

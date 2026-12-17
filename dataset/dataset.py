@@ -10,6 +10,8 @@ from torch.utils.data import Dataset
 from torchvision.io import ImageReadMode, decode_jpeg, read_file
 from torchvision.transforms import v2
 
+from utils.frames import list_jpg_frames
+
 
 def resize_with_pad(image, size):
     """Resize without distortion and center-pad to (height, width)."""
@@ -235,14 +237,7 @@ class DG360LiteDataset(Dataset):
 
     @staticmethod
     def _jpg_stems(folder):
-        stems = [
-            p.stem for p in folder.iterdir()
-            if p.is_file() and p.suffix.lower() in {".jpg", ".jpeg"}
-        ]
-        return sorted(
-            stems,
-            key=lambda stem: (0, int(stem)) if stem.isdecimal() else (1, stem),
-        )
+        return [path.stem for path in list_jpg_frames(folder)]
 
     def _check_files(self):
         """Validate each recording and return its ordered CSV frame IDs."""
